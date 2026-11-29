@@ -1,18 +1,20 @@
 import {
-  enhanceSheetViews
-} from "./chunk-prx8fx2k.js";
-import {
-  __require,
-  appendRixCelEvent,
-  clearRixCelDraft,
-  createRixCelDocument,
+  __preload,
+  __chunks,
   parseRixCelDocument,
-  replayRixCelDocument,
+  createRixCelDocument,
+  appendRixCelEvent,
   setRixCelCursor,
   setRixCelDraft,
+  clearRixCelDraft,
+  replayRixCelDocument,
   stringifyRixCelDocument,
   stringifyRixCelWorkbook
-} from "./chunk-n5a1tte6.js";
+} from "./chunk-1t05p09g.js";
+import {
+  enhanceSheetViews
+} from "./chunk-xrfvd2tv.js";
+__chunks(import.meta.url,["9jdcvvrf","a5vjnrgm","1t05p09g","xrfvd2tv"],[["./main.js",2,3],["./chunk-a5vjnrgm.js",2],["./chunk-1t05p09g.js"],["./chunk-xrfvd2tv.js",2]],0);
 
 // src/evaluation-worker-client.js
 var DEFAULT_TIMEOUT_MS = 2000;
@@ -348,7 +350,7 @@ async function exportDelimited(kind) {
   setStatus(`Exported ${kind.toUpperCase()}`);
 }
 async function exportWorkbookXlsx() {
-  const { exportXlsx } = await import("./chunk-94g4480y.js");
+  const { exportXlsx } = await (__preload("a5vjnrgm"), import("./chunk-a5vjnrgm.js"));
   const snapshot = await evaluationWorker.request({ type: "export-xlsx-snapshot" });
   const result = await exportXlsx(snapshot);
   download(result.bytes, `${name.replace(/\.[^.]+$/u, "")}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
@@ -356,7 +358,7 @@ async function exportWorkbookXlsx() {
 }
 async function openFile(file) {
   if (/\.xlsx$/iu.test(file.name)) {
-    const { importXlsx, XLSX_LIMITS } = await import("./chunk-94g4480y.js");
+    const { importXlsx, XLSX_LIMITS } = await (__preload("a5vjnrgm"), import("./chunk-a5vjnrgm.js"));
     if (file.size > XLSX_LIMITS.bytes)
       throw new Error("XLSX exceeds file size limit");
     const result = await importXlsx(await file.arrayBuffer(), { filename: file.name });
@@ -587,5 +589,5 @@ try {
   setStatus("Local recovery failed; opened a new document");
 }
 
-//# debugId=EC94130C9341CF4764756E2164756E21
+//# debugId=F8166E708D73E22A64756E2164756E21
 //# sourceMappingURL=main.js.map

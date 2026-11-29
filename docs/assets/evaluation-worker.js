@@ -1,24 +1,28 @@
 import {
+  __preload,
+  __chunks,
+  Rational,
+  Integer,
+  parseRixCelDocument,
+  replayRixCelDocument,
+  exportRixCelDocument,
+  createRixCelWorkbookDocument
+} from "./chunk-1t05p09g.js";
+import {
+  renderOutputHtml,
+  formatValue,
+  PluginCatalog,
   Context,
+  enterEvaluationBudget,
   createDefaultRegistry,
   createDefaultSystemContext,
-  createOutputBundleHost,
-  createRixCelTensorSheet,
-  createRixCelWorkbookHost,
-  enterEvaluationBudget,
-  formatValue,
-  materializeRixCelTensorPlane,
   parseAndEvaluate,
-  renderOutputHtml
-} from "./chunk-prx8fx2k.js";
-import {
-  Integer,
-  Rational,
-  createRixCelWorkbookDocument,
-  exportRixCelDocument,
-  parseRixCelDocument,
-  replayRixCelDocument
-} from "./chunk-n5a1tte6.js";
+  createOutputBundleHost,
+  createRixCelWorkbookHost,
+  createRixCelTensorSheet,
+  materializeRixCelTensorPlane
+} from "./chunk-xrfvd2tv.js";
+__chunks(import.meta.url,["acrgv817","0yj7qnw1","kjtmashc","1t05p09g","xrfvd2tv","k6ad8504","p93mjhmj","exyvq36t","21ch9wr6","kh6jx7g2","t37b1nrh","5w5bmc8b","c21cn0sp","x8t1c519","dw06p0ha","kqkrqfk6","f2n8f0sd","jm71rxfy","a2ea3dn2","9cn8xq17","daegvngg","m0b4ejrc","94bzj68w","xb39nt8q","8nabc31h","mwahh2vk","exqj131k","mhtwb82s","72yw855z","4q45y001","f3k504m6","a3kq6zma","qxx5jf0x","3vrm7q7n","gnm27nht","jcrgseay","ghn0k4ab","q05n2k8n","w8y0qwpq","xnkttw0v","sr5vzhwk","95nap5z7","ts2nsdz4","m7bhp41a","xtx8gaj8","6w8hyyyr","rqgz8kjm","qfsgy882","bzakchat","272b35wt","khz4er8b","zymm6edv","2c3gy847","rs7ahndf","g06vwfp3","1xtrgjn1","nsyfcv2e","91nc6tv3","5c3zxt32","877q8mxr","3tybdxrq","x11q3zm8","qc91myqt","gccgrcf4","f9hzcra0","5xvmx2bv","fgx2yqkc","tx9ces9q","m4dbpwgt","2m68fwst","0d8qnnj5","qf5m7pd4"],[["./evaluation-worker.js",3,4],["./chunk-0yj7qnw1.js",3,40],["./chunk-kjtmashc.js",4],["./chunk-1t05p09g.js"],["./chunk-xrfvd2tv.js",3],["./chunk-k6ad8504.js",3,41,42,43,44],["./chunk-p93mjhmj.js"],["./chunk-exyvq36t.js",3,45,46,47,48,49,50,51,52,43,53,54,55,44],["./chunk-21ch9wr6.js"],["./chunk-kh6jx7g2.js",3,56,57,43,44],["./chunk-t37b1nrh.js"],["./chunk-5w5bmc8b.js",3,57,58,49,43],["./chunk-c21cn0sp.js"],["./chunk-x8t1c519.js",3,56,57,59,54,55,44],["./chunk-dw06p0ha.js"],["./chunk-kqkrqfk6.js",3,60,61,62,63,50,51,52,43],["./chunk-f2n8f0sd.js"],["./chunk-jm71rxfy.js",58],["./chunk-a2ea3dn2.js"],["./chunk-9cn8xq17.js",3,45,64,46,65,49,60,61,50,51,52,43],["./chunk-daegvngg.js"],["./chunk-m0b4ejrc.js",3,64,46,61,52,43,44],["./chunk-94bzj68w.js"],["./chunk-xb39nt8q.js",3,41,42,55,44],["./chunk-8nabc31h.js"],["./chunk-mwahh2vk.js",3,42],["./chunk-exqj131k.js"],["./chunk-mhtwb82s.js"],["./chunk-72yw855z.js",40,44],["./chunk-4q45y001.js",3,66,65,49,60,61,62,50,51,52,43,67],["./chunk-f3k504m6.js"],["./chunk-a3kq6zma.js",40,68,69,66,62,70,51,52,43],["./chunk-qxx5jf0x.js",3,47,71,48,43,53,54,55,44,67],["./chunk-3vrm7q7n.js"],["./chunk-gnm27nht.js",71,48,40,70,43,44],["./chunk-jcrgseay.js",69,40,70,43,68],["./chunk-ghn0k4ab.js",65,49,60,61,62,50,51,52,43],["./chunk-q05n2k8n.js",68],["./chunk-w8y0qwpq.js",40,68,69,63,70,50,51,52,43],["./chunk-xnkttw0v.js",3,59,53,54,55,44,67],["./chunk-sr5vzhwk.js",3],["./chunk-95nap5z7.js",3,42,44,67],["./chunk-ts2nsdz4.js",3],["./chunk-m7bhp41a.js",3],["./chunk-xtx8gaj8.js",3,67],["./chunk-6w8hyyyr.js",3,46,49],["./chunk-rqgz8kjm.js",3,52,43],["./chunk-qfsgy882.js",3,48,53,44,67],["./chunk-bzakchat.js",3,44],["./chunk-272b35wt.js"],["./chunk-khz4er8b.js",43],["./chunk-zymm6edv.js",3,43],["./chunk-2c3gy847.js",3,43],["./chunk-rs7ahndf.js",3,54,55,44],["./chunk-g06vwfp3.js",3,55,44],["./chunk-1xtrgjn1.js",3,44],["./chunk-nsyfcv2e.js",3,57,44],["./chunk-91nc6tv3.js",3],["./chunk-5c3zxt32.js",3],["./chunk-877q8mxr.js",3,54,44],["./chunk-3tybdxrq.js",61,52,43],["./chunk-x11q3zm8.js",3,52,43],["./chunk-qc91myqt.js",43],["./chunk-gccgrcf4.js",3,52,43],["./chunk-f9hzcra0.js",46],["./chunk-5xvmx2bv.js",49,61,43],["./chunk-fgx2yqkc.js",3,62,51,52,43,67],["./chunk-tx9ces9q.js"],["./chunk-m4dbpwgt.js"],["./chunk-2m68fwst.js",3,40,68,70,43],["./chunk-0d8qnnj5.js",40],["./chunk-qf5m7pd4.js",3,48,43,44,67]],0);
 
 // src/xlsx-snapshot.js
 function snapshotXlsxDocument(document, model, { maxCells = 4096, format = formatValue, prepare = () => {} } = {}) {
@@ -57,6 +61,36 @@ function snapshotXlsxDocument(document, model, { maxCells = 4096, format = forma
   });
   return { id: document.id, name: document.view?.title ?? document.id, shape: [...document.shape], cells, metadata: document.view ?? {} };
 }
+// src/shelf-on-demand.js
+var shelfInstall = null;
+var loading = null;
+function mentionsShelf(text) {
+  return /\.shelf\b/.test(String(text ?? ""));
+}
+function currentShelfInstall() {
+  return shelfInstall;
+}
+async function enableShelf(text) {
+  loading ??= Promise.all([
+    (__preload("0yj7qnw1"), import("./chunk-0yj7qnw1.js")),
+    (__preload("kjtmashc"), import("./chunk-kjtmashc.js"))
+  ]);
+  const [bridge, bundled] = await loading;
+  await bridge.preloadShelf(bridge.shelfLibrariesIn(text));
+  shelfInstall ??= ({ systemContext, registry }) => {
+    const catalog = new PluginCatalog;
+    bundled.installBundledPlugins(catalog);
+    bridge.registerShelf(catalog);
+    catalog.load(bridge.metadata.id, {
+      context: new Context,
+      registry,
+      systemContext,
+      loadRix: ({ source, sourcePath, context, registry: pluginRegistry, systemContext: pluginContext }) => parseAndEvaluate(source, { context, registry: pluginRegistry, systemContext: pluginContext, file: sourcePath })
+    });
+  };
+  return shelfInstall;
+}
+
 // src/evaluation-runtime.js
 var RIXCEL_WITHHELD_CAPABILITIES = Object.freeze([
   "ImportJS",
@@ -73,11 +107,21 @@ var RIXCEL_WITHHELD_CAPABILITIES = Object.freeze([
   "Stream",
   "Retry"
 ]);
+function createRixCelWorkbookHost2(document, options = {}) {
+  return createRixCelWorkbookHost(document, { ...options, install: currentShelfInstall() });
+}
 function createRixCelEvaluationState() {
+  const registry = createDefaultRegistry();
+  const install = currentShelfInstall();
+  const core = createDefaultSystemContext(install ? { frozen: false } : {});
+  if (install) {
+    install({ systemContext: core, registry });
+    core.freeze();
+  }
   return {
     context: new Context,
-    registry: createDefaultRegistry(),
-    systemContext: createDefaultSystemContext().withhold(...RIXCEL_WITHHELD_CAPABILITIES)
+    registry,
+    systemContext: core.withhold(...RIXCEL_WITHHELD_CAPABILITIES)
   };
 }
 function setText(context, name, value) {
@@ -131,13 +175,14 @@ class RixCelEvaluationSession {
     this.tensorLink = null;
   }
   open(value, activeDocument = null) {
+    this.withShelf = Boolean(currentShelfInstall());
     const input = typeof value === "string" ? JSON.parse(value) : value;
     if (input?.format === "rixcel-workbook") {
-      const candidate = createRixCelWorkbookHost(input, { ...this.workbookOptions, withheld: RIXCEL_WITHHELD_CAPABILITIES });
+      const candidate = createRixCelWorkbookHost2(input, { ...this.workbookOptions, withheld: RIXCEL_WITHHELD_CAPABILITIES });
       const id = activeDocument ?? candidate.export().documents[0].document.id;
       try {
-        const model2 = candidate.sheet(id);
-        prepareWorkbookWindow(candidate, id, windowFor(model2.shape));
+        const model = candidate.sheet(id);
+        prepareWorkbookWindow(candidate, id, windowFor(model.shape));
       } catch (error) {
         candidate.dispose();
         throw error;
@@ -209,7 +254,7 @@ class RixCelEvaluationSession {
     if (typeof source !== "string" || !source.trim() || source.length > 1e4)
       throw new Error("Tensor expression must contain 1–10000 characters");
     const record = this.workbook?.export() ?? createRixCelWorkbookDocument([{ document: this.document }]);
-    const isolated = createRixCelWorkbookHost(record);
+    const isolated = createRixCelWorkbookHost2(record);
     const state = createRixCelEvaluationState();
     const blocked = state.systemContext.getAllNames().filter((name) => (state.systemContext.get(name).groups ?? []).some((group) => ["Async", "Files", "Net", "Random"].includes(group)));
     state.systemContext = state.systemContext.withhold(...blocked, "Eval", "Config", "RangePolicy", "RegisterMethod", "Print", "Debug", "Dump");
@@ -296,6 +341,25 @@ class RixCelEvaluationSession {
     return { sheets };
   }
   handle(request) {
+    let text = "";
+    try {
+      text = JSON.stringify(request) ?? "";
+    } catch {
+      text = "";
+    }
+    if (!mentionsShelf(text))
+      return this.handleNow(request);
+    return enableShelf(text).then(() => {
+      if (!this.withShelf && (this.workbook || this.document)) {
+        if (this.workbook)
+          this.open(this.workbook.export(), this.document?.id);
+        else
+          this.open(this.document);
+      }
+      return this.handleNow(request);
+    });
+  }
+  handleNow(request) {
     if (request?.type === "tensor-snapshot") {
       this.materializeTensor(request.source, request.options ?? {});
       return this.project(request.window);
@@ -370,5 +434,5 @@ self.addEventListener("message", async (event) => {
   }
 });
 
-//# debugId=C9B2E84C4A9A8BF264756E2164756E21
+//# debugId=E984699AF3891B6564756E2164756E21
 //# sourceMappingURL=evaluation-worker.js.map
