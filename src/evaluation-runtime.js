@@ -2,7 +2,8 @@ import { createRixCelTensorSheet, materializeRixCelTensorPlane } from '../../../
 import { createRixCelWorkbookDocument } from '../../../rix/src/runtime/rixcel-workbook.js';
 import { enterEvaluationBudget } from '../../../rix/src/runtime/evaluation-budget.js';
 import { snapshotXlsxDocument } from './xlsx-snapshot.js';
-import { createRixCelWorkbookHost } from "./workbook-runtime.js";
+import { createRixCelWorkbookHost as createWorkbookHost } from "./workbook-runtime.js";
+import { currentShelfInstall, enableShelf, mentionsShelf } from "./shelf-on-demand.js";
 import { createOutputBundleHost } from "../../../rix/src/runtime/output-bundle-host.js";
 import {
     Context,
@@ -31,11 +32,20 @@ export const RIXCEL_WITHHELD_CAPABILITIES = Object.freeze([
     "Retry",
 ]);
 
+// Every workbook host gets the RatMath Shelf once a request has enabled it.
+function createRixCelWorkbookHost(document, options = {}) {
+    return createWorkbookHost(document, { ...options, install: currentShelfInstall() });
+}
+
 export function createRixCelEvaluationState() {
+    const registry = createDefaultRegistry();
+    const install = currentShelfInstall();
+    const core = createDefaultSystemContext(install ? { frozen: false } : {});
+    if (install) { install({ systemContext: core, registry }); core.freeze(); }
     return {
         context: new Context(),
-        registry: createDefaultRegistry(),
-        systemContext: createDefaultSystemContext().withhold(...RIXCEL_WITHHELD_CAPABILITIES),
+        registry,
+        systemContext: core.withhold(...RIXCEL_WITHHELD_CAPABILITIES),
     };
 }
 
@@ -92,6 +102,7 @@ export class RixCelEvaluationSession {
     }
 
     open(value, activeDocument = null) {
+        this.withShelf = Boolean(currentShelfInstall());
         const input = typeof value === "string" ? JSON.parse(value) : value;
         if (input?.format === "rixcel-workbook") {
             const candidate = createRixCelWorkbookHost(input, { ...this.workbookOptions, withheld: RIXCEL_WITHHELD_CAPABILITIES });
@@ -242,7 +253,25 @@ export class RixCelEvaluationSession {
         return {sheets};
     }
 
+    /**
+     * Handle a worker request. A request that mentions `.shelf` first enables
+     * the RatMath Shelf (asynchronously, once per library) and reopens what is
+     * open so its formulas can use it; other requests stay synchronous.
+     */
     handle(request) {
+        let text = "";
+        try { text = JSON.stringify(request) ?? ""; } catch { text = ""; }
+        if (!mentionsShelf(text)) return this.handleNow(request);
+        return enableShelf(text).then(() => {
+            if (!this.withShelf && (this.workbook || this.document)) {
+                if (this.workbook) this.open(this.workbook.export(), this.document?.id);
+                else this.open(this.document);
+            }
+            return this.handleNow(request);
+        });
+    }
+
+    handleNow(request) {
         if (request?.type === "tensor-snapshot") {
             this.materializeTensor(request.source,request.options ?? {});
             return this.project(request.window);
